@@ -1,0 +1,179 @@
+<title>{{name_ja}} | {{name_en}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky identity column (photo, name, IDs) beside one reading column of sections; stacks on phones. */
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #142338;
+  --muted: #56657a;
+  --line: #d8e1e3;
+  --accent: #17707a;
+  --accent-soft: #dceeee;
+  --sun: #b7861c;
+  --display: "Bricolage Grotesque", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1620; --surface: #15202c; --ink: #e3eaef; --muted: #96a5b4;
+    --line: #26343f; --accent: #6cc4c9; --accent-soft: #173a3f; --sun: #e2b65a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1620; --surface: #15202c; --ink: #e3eaef; --muted: #96a5b4;
+  --line: #26343f; --accent: #6cc4c9; --accent-soft: #173a3f; --sun: #e2b65a;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15.5px; line-height: 1.75; }
+.site[data-lang="ja"] [lang="en"], .site[data-lang="en"] [lang="ja"] { display: none !important; }
+.site[data-lang="en"] { line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px;
+}
+
+/* identity column */
+aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 20px; }
+.photo { width: 132px; aspect-ratio: 146 / 200; max-width: 100%; object-fit: cover; border-radius: 6px; display: block; }
+.name h1 { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.15; margin: 0; letter-spacing: .02em; }
+.name .sub { font-family: var(--display); font-weight: 500; color: var(--muted); font-size: 1.05rem; margin: 4px 0 0; }
+.name .kana { font-size: .75rem; color: var(--muted); letter-spacing: .12em; margin: 0 0 2px; }
+.roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: .9rem; line-height: 1.45; }
+.roles small { display: block; color: var(--muted); font-size: .8rem; }
+.ids { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: .85rem; }
+.ids a { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; color: var(--ink); padding: 4px 0; }
+.ids a:hover span:last-child { color: var(--accent); }
+.ids span:last-child { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; align-self: flex-start; background: var(--surface); }
+.lang button { font: 500 .78rem var(--mono); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* main column */
+main { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+.thesis .eyebrow { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.thesis h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.3; margin: 0 0 18px; text-wrap: balance; max-width: 24em; }
+.thesis h2 em { font-style: normal; color: var(--accent); }
+.lead { font-size: 1.05rem; max-width: 40em; margin: 0; }
+.profile { max-width: 40em; color: var(--muted); }
+.profile p { margin: 14px 0 0; }
+.chips { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { background: var(--accent-soft); color: var(--ink); font-size: .82rem; padding: 4px 12px; border-radius: 999px; }
+.stats { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats li { padding: 14px 12px 12px 0; font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.stats li + li { padding-left: 14px; border-left: 1px solid var(--line); }
+.stats b { display: block; font: 500 1.7rem var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+section > h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.list { list-style: none; margin: 0; padding: 0; }
+.entry { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.entry time, .tl time { font: 400 .78rem var(--mono); color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.entry h4 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.meta { margin: 4px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 8px; }
+.badge { font-size: .7rem; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+.badge.strong { border-color: var(--sun); color: var(--sun); font-weight: 700; }
+.ext { font: .72rem var(--mono); text-decoration: none; }
+.ext:hover { text-decoration: underline; }
+details { margin-top: 8px; font-size: .86rem; }
+summary { cursor: pointer; color: var(--accent); font-size: .78rem; width: fit-content; }
+details p { margin: 6px 0 0; color: var(--muted); max-width: 44em; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+h4.sub { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 0 4px; }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.45; }
+.tl b { font-weight: 500; display: block; }
+.tl span { color: var(--muted); font-size: .82rem; }
+
+footer { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 24px 48px; }
+  aside { position: static; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 18px; row-gap: 16px; }
+  .photo { width: 96px; grid-row: span 2; }
+  .roles, .ids, .lang { grid-column: 1 / -1; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 520px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats li:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .stats li:nth-child(4) { border-top: 1px solid var(--line); }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tl li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="site" id="site" data-lang="ja">
+<div class="wrap">
+  <aside>
+    <img class="photo" src="{{avatar}}" alt="{{name_ja}}">
+    <div class="name">
+      <p class="kana" lang="ja">{{kana}}</p>
+      <h1><span lang="ja">{{name_ja}}</span><span lang="en">{{name_en}}</span></h1>
+      <p class="sub"><span lang="ja">{{name_en}}</span><span lang="en">{{name_ja}}</span></p>
+    </div>
+    <ul class="roles">
+      {{roles}}
+      <li>{{deg}}<small>{{deg_inst}}</small></li>
+    </ul>
+    <ul class="ids">
+      <li><a href="{{rm}}" target="_blank" rel="noopener"><span>researchmap</span><span>shintaro-horikawa ↗</span></a></li>
+      <li><a href="https://orcid.org/{{orcid}}" target="_blank" rel="noopener"><span>ORCID</span><span>{{orcid}} ↗</span></a></li>
+      <li><a href="{{scholar}}" target="_blank" rel="noopener"><span>Google Scholar</span><span>profile ↗</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ja" data-set="ja" aria-pressed="true">日本語</button>
+      <button type="button" id="lang-en" data-set="en" aria-pressed="false">English</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="thesis" id="about">
+      <p class="eyebrow">English Language Teaching × Educational Technology</p>
+      <h2><span lang="ja"><em>AIを活用したCLT</em>で、<br>研究と英語授業をつなぐ。</span><span lang="en">Bridging research and the English classroom through <em>AI-Enhanced CLT</em>.</span></h2>
+      <p class="lead">{{lead}}</p>
+      <div class="profile">{{profile}}</div>
+      <ul class="chips">{{interests}}</ul>
+      <ul class="stats">{{stats}}</ul>
+    </section>
+
+    {{sections}}
+
+    <footer>
+      <span lang="ja">業績・経歴は researchmap の公開データから自動生成しています（最終更新 {{today}}）。最新の情報は <a href="{{rm}}" target="_blank" rel="noopener">researchmap</a> をご覧ください。</span>
+      <span lang="en">Publications and career data are generated from researchmap (last updated {{today}}). See <a href="{{rm}}" target="_blank" rel="noopener">researchmap</a> for the latest record.</span>
+    </footer>
+  </main>
+</div>
+</div>
+
+<script>
+(function () {
+  var site = document.getElementById("site");
+  var btns = site.querySelectorAll(".lang button");
+  function set(l) {
+    site.dataset.lang = l;
+    document.documentElement.lang = l;
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "en" || saved === "ja") set(saved);
+})();
+</script>
