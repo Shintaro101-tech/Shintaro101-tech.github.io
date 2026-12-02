@@ -40,6 +40,11 @@ def load():
 
 
 def avatar_bytes(d):
+    """写真はリポジトリの photo.jpg を優先し、なければ researchmap から取得する。
+    （GitHub のサーバーからは researchmap の写真を取得できないことがあるため）"""
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo.jpg")
+    if os.path.exists(local):
+        return open(local, "rb").read()
     try:
         return fetch(d.get("image") or f"{RM_URL}/avatar.jpg")
     except Exception:
