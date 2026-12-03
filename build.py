@@ -145,14 +145,14 @@ def load_apps():
 def render_apps(apps):
     if not apps:
         return ('<div class="apps-empty">'
-                + t("<b>準備中</b>授業で使ってきたアプリを、英語教育に携わる皆さんが無料で使えるよう、順次ここで公開していきます。",
-                    "<b>Coming soon</b>Apps I have used in my own classes will be published here, free for English teachers to use.")
+                + t("<b>準備中</b>授業で使ってきたアプリを、英語教育に携わる皆さんに向けて、順次ここで公開していきます。",
+                    "<b>Coming soon</b>Apps I have used in my own classes will be published here for English teachers.")
                 + "</div>")
     cards = []
     for a in apps:
         name = t(e(a.get("name_ja") or a.get("name_en", "")), e(a.get("name_en") or a.get("name_ja", "")))
         desc = t(e(a.get("description_ja", "")), e(a.get("description_en") or a.get("description_ja", "")))
-        tags = (badge("無料", "Free", "strong") if a.get("free", True) else "") + \
+        tags = (badge("無料", "Free", "strong") if a.get("free") is True else "") + \
             "".join(f'<span class="badge">{e(x)}</span>' for x in a.get("tags", []))
         url = a.get("url", "")
         link = (f'<a class="app-link" href="{e(url)}" target="_blank" rel="noopener">'
@@ -288,8 +288,8 @@ def build(d, avatar_src):
         rm=RM_URL, orcid=ORCID, scholar=SCHOLAR, today=today,
         sections="\n".join([
             section("apps", "英語教育アプリ", "Apps for English Teachers", apps_html,
-                    '<p class="section-note">' + t("授業実践から生まれた教育用Webアプリを、英語教育に携わる方が無料で使えるよう公開しています。",
-                                                    "Free web apps for English teachers, built from my own classroom practice.") + "</p>"),
+                    '<p class="section-note">' + t("授業実践から生まれた教育用Webアプリを、英語教育に携わる方に向けて公開しています。",
+                                                    "Web apps for English teachers, built from my own classroom practice.") + "</p>"),
             section("publications", "論文・寄稿", "Publications", f'<ol class="list">{"".join(papers)}</ol>'),
             section("presentations", "研究発表", "Presentations", f'<ol class="list">{"".join(pres)}</ol>'),
             section("textbooks", "教科書・指導書", "Textbooks", f'<ol class="list">{"".join(books)}</ol>'),
