@@ -243,6 +243,9 @@ def build(d, avatar_src):
         lead=t(e(lead_ja), e(lead_en)),
         profile=f'<div lang="ja">{profile_ja}</div><div lang="en">{profile_en}</div>',
         roles=roles, interests=interests, stats=stats,
+        t_about=t("研究紹介", "About"), t_pub=t("論文", "Papers"), t_pres=t("発表", "Talks"),
+        t_books=t("教科書", "Textbooks"), t_out=t("社会貢献", "Outreach"),
+        t_media=t("メディア", "Media"), t_career=t("経歴", "Career"),
         rm=RM_URL, orcid=ORCID, scholar=SCHOLAR, today=today,
         sections="\n".join([
             section("publications", "論文・寄稿", "Publications", f'<ol class="list">{"".join(papers)}</ol>'),

@@ -46,7 +46,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 /* identity column */
-aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 20px; }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 28px; min-width: 0; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; padding-right: 4px; }
+aside { display: flex; flex-direction: column; gap: 20px; }
+
+/* section links: a list in the side column on desktop, a sticky scrolling bar on phones and tablets */
+.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.toc a { display: block; text-decoration: none; color: var(--muted); font-size: .85rem; padding: 3px 0 3px 12px; border-left: 2px solid var(--line); }
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
+section { scroll-margin-top: 24px; }
+h4, .meta, details p, .tl b, .tl span { overflow-wrap: anywhere; }
 .photo { width: 132px; aspect-ratio: 146 / 200; max-width: 100%; object-fit: cover; border-radius: 6px; display: block; }
 .name h1 { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.15; margin: 0; letter-spacing: .02em; }
 .name .sub { font-family: var(--display); font-weight: 500; color: var(--muted); font-size: 1.05rem; margin: 4px 0 0; }
@@ -100,13 +109,79 @@ h4.sub { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: up
 
 footer { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
 
+/* shorter laptop screens: compact side column so the contents list fits */
+@media (min-width: 861px) and (max-height: 920px) {
+  .side { gap: 18px; }
+  aside { gap: 12px; }
+  .photo { width: 92px; }
+  .name h1 { font-size: 1.7rem; }
+  .roles { gap: 6px; }
+  .ids { padding-top: 10px; gap: 0; }
+  .ids a { padding: 2px 0; }
+  .toc a { padding-block: 1px; }
+}
+
+/* tablets and phones */
 @media (max-width: 860px) {
-  .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 24px 48px; }
-  aside { position: static; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 18px; row-gap: 16px; }
-  .photo { width: 96px; grid-row: span 2; }
-  .roles, .ids, .lang { grid-column: 1 / -1; }
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 48px; }
+  .side { display: contents; }
+  main { gap: 48px; padding-top: 32px; }
+  section { scroll-margin-top: 68px; }
+
+  /* tablet header: photo | name + roles | profile links + language */
+  aside {
+    display: grid; column-gap: 28px; row-gap: 14px; padding-bottom: 24px;
+    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "photo name ids" "photo roles ids" "photo roles lang";
+  }
+  .photo { grid-area: photo; width: 120px; }
+  .name { grid-area: name; }
+  .roles { grid-area: roles; }
+  .ids { grid-area: ids; padding-top: 0; border-top: 0; align-self: start; }
+  .lang { grid-area: lang; align-self: end; }
+
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  .toc {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: var(--bg); border-block: 1px solid var(--line);
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+  .toc ul {
+    flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  }
+  .toc ul::-webkit-scrollbar { display: none; }
+  .toc a { white-space: nowrap; border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; font-size: .84rem; }
+  .toc a[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+
   .cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+
+/* phones */
+@media (max-width: 600px) {
+  aside {
+    grid-template-columns: 88px minmax(0, 1fr); column-gap: 18px; row-gap: 16px;
+    grid-template-areas: "photo name" "roles roles" "ids ids" "lang lang";
+  }
+  .photo { width: 88px; }
+  .name h1 { font-size: 1.75rem; }
+  .ids { padding-top: 12px; border-top: 1px solid var(--line); }
+  .lang { align-self: start; }
+  body { font-size: 15px; }
+  .badge { font-size: .75rem; }
+  .ext { font-size: .78rem; }
+  .entry time, .tl time { font-size: .8rem; }
+}
+
+/* touch screens: finger-sized targets */
+@media (pointer: coarse) {
+  .lang button { min-height: 40px; padding: 8px 16px; font-size: .85rem; }
+  .ids a { padding: 9px 0; }
+  summary { padding: 8px 0; }
+  .ext { display: inline-block; padding: 6px 0; }
+  .toc a { min-height: 40px; display: flex; align-items: center; }
+}
+
 @media (max-width: 520px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats li:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
@@ -119,6 +194,7 @@ footer { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--lin
 
 <div class="site" id="site" data-lang="ja">
 <div class="wrap">
+  <div class="side">
   <aside>
     <img class="photo" src="{{avatar}}" alt="{{name_ja}}">
     <div class="name">
@@ -140,6 +216,19 @@ footer { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--lin
       <button type="button" id="lang-en" data-set="en" aria-pressed="false">English</button>
     </div>
   </aside>
+
+  <nav class="toc" aria-label="Contents">
+    <ul>
+      <li><a href="#about">{{t_about}}</a></li>
+      <li><a href="#publications">{{t_pub}}</a></li>
+      <li><a href="#presentations">{{t_pres}}</a></li>
+      <li><a href="#textbooks">{{t_books}}</a></li>
+      <li><a href="#outreach">{{t_out}}</a></li>
+      <li><a href="#media">{{t_media}}</a></li>
+      <li><a href="#career">{{t_career}}</a></li>
+    </ul>
+  </nav>
+  </div>
 
   <main>
     <section class="thesis" id="about">
@@ -175,5 +264,31 @@ footer { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--lin
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
   if (saved === "en" || saved === "ja") set(saved);
+
+  // Highlight the section being read in the contents bar, and keep it in view on phones.
+  var links = {};
+  site.querySelectorAll(".toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var sections = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var current = null, ticking = false;
+  function update() {
+    ticking = false;
+    var line = window.innerHeight * 0.35, active = sections[0];
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) active = s; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = sections[sections.length - 1];
+    var a = links[active.id];
+    if (a === current) return;
+    if (current) current.removeAttribute("aria-current");
+    a.setAttribute("aria-current", "true");
+    current = a;
+    var bar = a.closest("ul");
+    if (bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+    }
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
 </script>
