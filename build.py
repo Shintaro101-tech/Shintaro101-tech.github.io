@@ -156,7 +156,13 @@ def render_apps(apps):
             return n[len(short):].lstrip(" ｜|:：-–") if short and n.startswith(short) else n
         sub = t(e(rest(a.get("name_ja") or a.get("name_en", ""))), e(rest(a.get("name_en") or a.get("name_ja", ""))))
         title = f'<h4>{e(short)}</h4><p class="app-sub">{sub}</p>' if short else f"<h4>{name}</h4>"
-        icon = e(a.get("icon") or (a.get("short_name") or a.get("name_en") or "?")[:1])
+        icon = a.get("icon") or (a.get("short_name") or a.get("name_en") or "?")[:1]
+        ipath = os.path.join(os.path.dirname(os.path.abspath(__file__)), icon)
+        if icon.endswith(".svg") and os.path.exists(ipath):
+            # inline the SVG so it follows the site's colours (incl. dark mode) and needs no extra file
+            icon = re.sub(r"<!--.*?-->|<\?xml.*?\?>", "", open(ipath, encoding="utf-8").read(), flags=re.S).strip()
+        else:
+            icon = e(icon)
         catch = t(e(a.get("catch_ja", "")), e(a.get("catch_en") or a.get("catch_ja", ""))) if a.get("catch_ja") else ""
         pj, pe = a.get("points_ja", []), a.get("points_en") or a.get("points_ja", [])
         points = "".join(f"<li>{t(e(x), e(y))}</li>" for x, y in zip(pj, pe))

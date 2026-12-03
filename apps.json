@@ -2,7 +2,7 @@
   "apps": [
     {
       "short_name": "Mini Talk",
-      "icon": "🎰",
+      "icon": "icons/mini-talk.svg",
       "name_ja": "Mini Talk｜日本語＆英語ミニトーク",
       "name_en": "Mini Talk: Japanese & English Mini Talk",
       "description_ja": "ミニトーク（短いスピーキング活動）を、スロットで楽しく進めるWebアプリです。お題と発表者をランダムに決めてタイマーで時間を計れ、クラス名簿はExcelから一括登録できます（名簿は端末内だけに保存され、外部には送信されません）。",

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Two people talking">
+  <!-- speech bubbles -->
+  <rect x="3" y="5" width="27" height="15" rx="7.5" style="fill:var(--accent,#17707a)"/>
+  <path d="M11 19 L9 26 L17 19 Z" style="fill:var(--accent,#17707a)"/>
+  <circle cx="10.5" cy="12.5" r="1.8" style="fill:var(--surface,#fff)"/>
+  <circle cx="16.5" cy="12.5" r="1.8" style="fill:var(--surface,#fff)"/>
+  <circle cx="22.5" cy="12.5" r="1.8" style="fill:var(--surface,#fff)"/>
+  <rect x="34" y="11" width="27" height="15" rx="7.5" style="fill:var(--sun,#c58a17)"/>
+  <path d="M53 25 L55 32 L47 25 Z" style="fill:var(--sun,#c58a17)"/>
+  <circle cx="41.5" cy="18.5" r="1.8" style="fill:var(--surface,#fff)"/>
+  <circle cx="47.5" cy="18.5" r="1.8" style="fill:var(--surface,#fff)"/>
+  <circle cx="53.5" cy="18.5" r="1.8" style="fill:var(--surface,#fff)"/>
+  <!-- two people facing each other -->
+  <circle cx="17" cy="37" r="7" style="fill:var(--ink,#142338)"/>
+  <path d="M4 62 C4 52 10 46 17 46 C24 46 30 52 30 62 Z" style="fill:var(--ink,#142338)"/>
+  <circle cx="47" cy="40" r="7" style="fill:var(--ink,#142338)"/>
+  <path d="M34 62 C34 54 40 49 47 49 C54 49 60 54 60 62 Z" style="fill:var(--ink,#142338)"/>
+</svg>
