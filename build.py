@@ -134,6 +134,43 @@ def split_profile(p):
     return jp, enp
 
 
+def load_apps():
+    """apps.json（開発したアプリの一覧）を読み込む。researchmap には載らない情報なのでここで管理する。"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps.json")
+    if not os.path.exists(path):
+        return []
+    return json.load(open(path, encoding="utf-8")).get("apps", [])
+
+
+def render_apps(apps):
+    if not apps:
+        return ('<div class="apps-empty">'
+                + t("<b>準備中</b>授業で使ってきたアプリを、英語教育に携わる皆さんが無料で使えるよう、順次ここで公開していきます。",
+                    "<b>Coming soon</b>Apps I have used in my own classes will be published here, free for English teachers to use.")
+                + "</div>")
+    cards = []
+    for a in apps:
+        name = t(e(a.get("name_ja") or a.get("name_en", "")), e(a.get("name_en") or a.get("name_ja", "")))
+        desc = t(e(a.get("description_ja", "")), e(a.get("description_en") or a.get("description_ja", "")))
+        tags = (badge("無料", "Free", "strong") if a.get("free", True) else "") + \
+            "".join(f'<span class="badge">{e(x)}</span>' for x in a.get("tags", []))
+        url = a.get("url", "")
+        link = (f'<a class="app-link" href="{e(url)}" target="_blank" rel="noopener">'
+                + t("アプリを開く", "Open app") + " ↗</a>") if url else ""
+        paper = a.get("paper_url", "")
+        if paper:
+            link += (f' <a class="ext" href="{e(paper)}" target="_blank" rel="noopener">'
+                     + t("関連論文", "Related paper") + " ↗</a>")
+        cards.append(f"""<li class="app">
+  <p class="app-year">{e(str(a.get("year", "")))}</p>
+  <h4>{name}</h4>
+  <p class="app-desc">{desc}</p>
+  {f'<div class="tags">{tags}</div>' if tags else ''}
+  {f'<div class="app-actions">{link}</div>' if link else ''}
+</li>""")
+    return f'<ul class="apps">{"".join(cards)}</ul>'
+
+
 def build(d, avatar_src):
     g = {x["@type"]: x.get("items", []) for x in d["@graph"]}
     name_ja = ja(d["family_name"]) + " " + ja(d["given_name"])
@@ -192,6 +229,8 @@ def build(d, avatar_src):
         proj.append(entry(period(x) if x.get("from_date") else "", bi(x["social_contribution_title"]), meta, "",
                           links(x), x.get("description")))
 
+    apps_html = render_apps(load_apps())
+
     media = []
     for x in g.get("media_coverage", []):
         media.append(entry(ym(x.get("publication_date")), bi(x["media_coverage_title"]), bi(x.get("publisher")),
@@ -245,9 +284,12 @@ def build(d, avatar_src):
         roles=roles, interests=interests, stats=stats,
         t_about=t("研究紹介", "About"), t_pub=t("論文", "Papers"), t_pres=t("発表", "Talks"),
         t_books=t("教科書", "Textbooks"), t_out=t("社会貢献", "Outreach"),
-        t_media=t("メディア", "Media"), t_career=t("経歴", "Career"),
+        t_media=t("メディア", "Media"), t_career=t("経歴", "Career"), t_apps=t("アプリ", "Apps"),
         rm=RM_URL, orcid=ORCID, scholar=SCHOLAR, today=today,
         sections="\n".join([
+            section("apps", "英語教育アプリ", "Apps for English Teachers", apps_html,
+                    '<p class="section-note">' + t("授業実践から生まれた教育用Webアプリを、英語教育に携わる方が無料で使えるよう公開しています。",
+                                                    "Free web apps for English teachers, built from my own classroom practice.") + "</p>"),
             section("publications", "論文・寄稿", "Publications", f'<ol class="list">{"".join(papers)}</ol>'),
             section("presentations", "研究発表", "Presentations", f'<ol class="list">{"".join(pres)}</ol>'),
             section("textbooks", "教科書・指導書", "Textbooks", f'<ol class="list">{"".join(books)}</ol>'),

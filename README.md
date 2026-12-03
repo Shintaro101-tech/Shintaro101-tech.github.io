@@ -9,6 +9,7 @@ researchmap の公開データから自動でホームページを作り、GitHu
 |---|---|
 | `build.py` | researchmap からデータを取得し、サイト一式（`site/`）を作るプログラム |
 | `template.html` | デザインと固定の文章（キャッチコピーなど）。見た目を変えるときはここを編集 |
+| `apps.json` | 開発したアプリの一覧（researchmap に載らないためここで管理） |
 | `.github/workflows/build.yml` | GitHub 上で `build.py` を自動実行し、公開する設定 |
 | `README.md` | この手順書 |
 
@@ -89,6 +90,45 @@ researchmap の公開データから自動でホームページを作り、GitHu
 **researchmap 側で整えておくと良い点**
 - 一部のリンク末尾に付いている `?utm_source=chatgpt.com` はサイト上では自動で除去していますが、researchmap 上でも削除しておくときれいです。
 - 「所属学協会」の学会名が空欄です。入力すれば、サイトにも項目を追加できます。
+
+---
+
+## 開発したアプリを載せる
+
+アプリは researchmap に載らないため、リポジトリの `apps.json` で管理します。
+今は空なので、サイトには「準備中」と表示されています。1件でも追加すると、カード形式の一覧に切り替わります。
+
+GitHub 上で `apps.json` を開き、鉛筆アイコンで編集して「Commit changes」を押すと、1〜2分でサイトに反映されます。
+Claude に「このアプリを載せて」と URL を渡してもらえれば、こちらで追加します。
+
+```json
+{
+  "apps": [
+    {
+      "name_ja": "スピーキングテスト・アプリ",
+      "name_en": "Speaking Test App",
+      "description_ja": "大人数クラスで録画式スピーキングテストを実施・採点するWebアプリ。",
+      "description_en": "A web app for running and scoring recorded speaking tests in large classes.",
+      "year": 2025,
+      "tags": ["Google Apps Script", "Speaking", "Assessment"],
+      "url": "https://shintaro101-tech.github.io/speaking-test-app/",
+      "paper_url": ""
+    }
+  ]
+}
+```
+
+| 項目 | 内容 | 必須 |
+|---|---|---|
+| `name_ja` / `name_en` | アプリ名（日本語・英語） | どちらか一方 |
+| `description_ja` / `description_en` | 1〜2文の説明 | 任意 |
+| `year` | 公開・開発した年 | 任意 |
+| `tags` | 技術や用途のラベル | 任意 |
+| `url` | アプリのURL（「アプリを開く」ボタンになる） | 任意 |
+| `paper_url` | 関連する論文や発表のURL | 任意 |
+| `free` | 「無料」ラベルを表示する（省略時は表示。有料なら `false`） | 任意 |
+
+複数載せるときは `{ ... }` を `,` で区切って並べます。上に書いたものから順に表示されます。
 
 ---
 

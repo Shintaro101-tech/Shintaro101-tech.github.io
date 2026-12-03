@@ -100,6 +100,20 @@ details { margin-top: 8px; font-size: .86rem; }
 summary { cursor: pointer; color: var(--accent); font-size: .78rem; width: fit-content; }
 details p { margin: 6px 0 0; color: var(--muted); max-width: 44em; }
 
+/* apps: cards, since each app is a thing people can open and use */
+.section-note { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+.apps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.app { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.app h4 { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+.app-year { margin: 0; font: .75rem var(--mono); color: var(--muted); }
+.app-desc { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.6; }
+.app-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.app-link { font-weight: 700; font-size: .86rem; text-decoration: none; }
+.app-link:hover { text-decoration: underline; }
+.apps-empty { margin-top: 18px; border: 1.5px dashed var(--line); border-radius: 8px; padding: 22px 20px; color: var(--muted); font-size: .9rem; }
+.apps-empty b { display: block; font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+@media (max-width: 600px) { .apps { grid-template-columns: minmax(0, 1fr); } }
+
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 h4.sub { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 0 4px; }
 .tl { list-style: none; margin: 0; padding: 0; }
@@ -220,6 +234,7 @@ footer { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--lin
   <nav class="toc" aria-label="Contents">
     <ul>
       <li><a href="#about">{{t_about}}</a></li>
+      <li><a href="#apps">{{t_apps}}</a></li>
       <li><a href="#publications">{{t_pub}}</a></li>
       <li><a href="#presentations">{{t_pres}}</a></li>
       <li><a href="#textbooks">{{t_books}}</a></li>
