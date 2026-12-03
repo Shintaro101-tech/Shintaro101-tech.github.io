@@ -151,23 +151,44 @@ def render_apps(apps):
     cards = []
     for a in apps:
         name = t(e(a.get("name_ja") or a.get("name_en", "")), e(a.get("name_en") or a.get("name_ja", "")))
+        short = a.get("short_name") or ""
+        def rest(n):  # "Mini Talk｜日本語…" -> "日本語…" so the subtitle doesn't repeat the title
+            return n[len(short):].lstrip(" ｜|:：-–") if short and n.startswith(short) else n
+        sub = t(e(rest(a.get("name_ja") or a.get("name_en", ""))), e(rest(a.get("name_en") or a.get("name_ja", ""))))
+        title = f'<h4>{e(short)}</h4><p class="app-sub">{sub}</p>' if short else f"<h4>{name}</h4>"
+        icon = e(a.get("icon") or (a.get("short_name") or a.get("name_en") or "?")[:1])
+        catch = t(e(a.get("catch_ja", "")), e(a.get("catch_en") or a.get("catch_ja", ""))) if a.get("catch_ja") else ""
+        pj, pe = a.get("points_ja", []), a.get("points_en") or a.get("points_ja", [])
+        points = "".join(f"<li>{t(e(x), e(y))}</li>" for x, y in zip(pj, pe))
         desc = t(e(a.get("description_ja", "")), e(a.get("description_en") or a.get("description_ja", "")))
-        tags = (badge("無料", "Free", "strong") if a.get("free") is True else "") + \
-            "".join(f'<span class="badge">{e(x)}</span>' for x in a.get("tags", []))
+        free = badge("無料", "Free", "strong") if a.get("free") is True else ""
+        tags = "".join(f'<span class="badge">{e(x)}</span>' for x in a.get("tags", []))
         url = a.get("url", "")
-        link = (f'<a class="app-link" href="{e(url)}" target="_blank" rel="noopener">'
+        link = (f'<a class="app-btn" href="{e(url)}" target="_blank" rel="noopener">'
                 + t("アプリを開く", "Open app") + " ↗</a>") if url else ""
         paper = a.get("paper_url", "")
         if paper:
             link += (f' <a class="ext" href="{e(paper)}" target="_blank" rel="noopener">'
                      + t("関連論文", "Related paper") + " ↗</a>")
+        # with catch/points the long description is folded away; without them it stays visible
+        body = (f'<p class="app-catch">{catch}</p>' if catch else "") + \
+               (f'<ul class="app-points">{points}</ul>' if points else "")
+        more = (f'<details class="app-more"><summary>{t("詳しく見る", "More details")}</summary>'
+                f'<p>{desc}</p>{f"<div class=tags>{tags}</div>" if tags else ""}</details>') if body else \
+               (f'<p class="app-desc">{desc}</p>' + (f'<div class="tags">{tags}</div>' if tags else ""))
         cards.append(f"""<li class="app">
-  <p class="app-year">{e(str(a.get("year", "")))}</p>
-  <h4>{name}</h4>
-  <p class="app-desc">{desc}</p>
-  {f'<div class="tags">{tags}</div>' if tags else ''}
+  <div class="app-head"><span class="app-icon" aria-hidden="true">{icon}</span>
+    <div class="app-title">{title}</div></div>
+  <div class="app-meta">{free}<span class="app-year">{e(str(a.get("year", "")))}</span></div>
+  {body}
+  {more}
   {f'<div class="app-actions">{link}</div>' if link else ''}
 </li>""")
+    cards.append('<li class="app app-next" aria-label="' + "More apps coming" + '">'
+                 '<span class="app-plus" aria-hidden="true">＋</span>'
+                 + t("<b>次のアプリを準備中</b>授業で使ってきたアプリを、順次ここに追加していきます。",
+                     "<b>More apps on the way</b>Apps from my own classes will be added here over time.")
+                 + "</li>")
     return f'<ul class="apps">{"".join(cards)}</ul>'
 
 

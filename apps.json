@@ -1,14 +1,33 @@
 {
   "apps": [
     {
+      "short_name": "Mini Talk",
+      "icon": "🎰",
       "name_ja": "Mini Talk｜日本語＆英語ミニトーク",
       "name_en": "Mini Talk: Japanese & English Mini Talk",
       "description_ja": "ミニトーク（短いスピーキング活動）を、スロットで楽しく進めるWebアプリです。お題と発表者をランダムに決めてタイマーで時間を計れ、クラス名簿はExcelから一括登録できます（名簿は端末内だけに保存され、外部には送信されません）。",
       "description_en": "A web app for short speaking activities in Japanese and English. It picks a topic and a speaker at random with a slot-machine animation and includes a countdown timer. Class rosters can be imported from Excel and are stored only on the user's device.",
       "year": 2026,
-      "tags": ["Speaking", "Small Talk", "Random Picker", "Timer"],
+      "tags": [
+        "Speaking",
+        "Small Talk",
+        "Random Picker",
+        "Timer"
+      ],
       "url": "https://shintaro101-tech.github.io/jp-en-mini-talk/",
-      "free": true
+      "free": true,
+      "catch_ja": "お題と発表者をスロットで決めて、すぐにミニトーク。",
+      "catch_en": "Spin for a topic and a speaker, then start talking.",
+      "points_ja": [
+        "お題・発表者をランダムに抽選",
+        "タイマーで発表時間を計測",
+        "名簿はExcelから一括登録（端末内だけに保存）"
+      ],
+      "points_en": [
+        "Random topic and speaker",
+        "Built-in countdown timer",
+        "Excel roster import, stored only on your device"
+      ]
     }
   ]
 }
