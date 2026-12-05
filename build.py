@@ -167,7 +167,10 @@ def render_apps(apps):
         pj, pe = a.get("points_ja", []), a.get("points_en") or a.get("points_ja", [])
         points = "".join(f"<li>{t(e(x), e(y))}</li>" for x, y in zip(pj, pe))
         desc = t(e(a.get("description_ja", "")), e(a.get("description_en") or a.get("description_ja", "")))
-        free = badge("無料", "Free", "strong") if a.get("free") is True else ""
+        if a.get("price_ja"):  # custom price label, e.g. "無料（API 料金は別）"
+            free = badge(e(a["price_ja"]), e(a.get("price_en") or a["price_ja"]), "strong")
+        else:
+            free = badge("無料", "Free", "strong") if a.get("free") is True else ""
         tags = "".join(f'<span class="badge">{e(x)}</span>' for x in a.get("tags", []))
         url = a.get("url", "")
         link = (f'<a class="app-btn" href="{e(url)}" target="_blank" rel="noopener">'
