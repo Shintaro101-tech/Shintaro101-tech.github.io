@@ -161,12 +161,35 @@ def render_apps(apps):
         if icon.endswith(".svg") and os.path.exists(ipath):
             # inline the SVG so it follows the site's colours (incl. dark mode) and needs no extra file
             icon = re.sub(r"<!--.*?-->|<\?xml.*?\?>", "", open(ipath, encoding="utf-8").read(), flags=re.S).strip()
+        elif icon.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and os.path.exists(ipath):
+            # small images are embedded so the page (and preview.html) needs no extra file
+            mime = "image/png" if icon.lower().endswith(".png") else "image/webp" if icon.lower().endswith(".webp") else "image/jpeg"
+            b64 = base64.b64encode(open(ipath, "rb").read()).decode()
+            icon = f'<img src="data:{mime};base64,{b64}" alt="" width="52" height="52">'
         else:
             icon = e(icon)
         catch = t(e(a.get("catch_ja", "")), e(a.get("catch_en") or a.get("catch_ja", ""))) if a.get("catch_ja") else ""
         pj, pe = a.get("points_ja", []), a.get("points_en") or a.get("points_ja", [])
         points = "".join(f"<li>{t(e(x), e(y))}</li>" for x, y in zip(pj, pe))
-        desc = t(e(a.get("description_ja", "")), e(a.get("description_en") or a.get("description_ja", "")))
+        def rich(v):
+            """description can be a string, or a list where lines starting with ・ become a bullet list."""
+            if isinstance(v, str):
+                return e(v)
+            out, items = [], []
+            for line in v + [""]:
+                if line.startswith("・"):
+                    items.append(f"<li>{e(line[1:].strip())}</li>")
+                    continue
+                if items:
+                    out.append(f'<ul class="app-more-list">{"".join(items)}</ul>'); items = []
+                if line:
+                    out.append(f"<p>{e(line)}</p>")
+            return "".join(out)
+        dj, de = a.get("description_ja", ""), a.get("description_en") or a.get("description_ja", "")
+        desc = t(rich(dj), rich(de)) if isinstance(dj, list) else t(e(dj), e(de))
+        if a.get("note_ja"):
+            desc += f'<p class="app-note">{t(e(a["note_ja"]), e(a.get("note_en") or a["note_ja"]))}</p>'
+        is_rich = isinstance(dj, list)
         if a.get("price_ja"):  # custom price label, e.g. "無料（API 料金は別）"
             free = badge(e(a["price_ja"]), e(a.get("price_en") or a["price_ja"]), "strong")
         else:
@@ -183,7 +206,8 @@ def render_apps(apps):
         body = (f'<p class="app-catch">{catch}</p>' if catch else "") + \
                (f'<ul class="app-points">{points}</ul>' if points else "")
         more = (f'<details class="app-more"><summary>{t("詳しく見る", "More details")}</summary>'
-                f'<p>{desc}</p>{f"<div class=tags>{tags}</div>" if tags else ""}</details>') if body else \
+                + (f'<div class="app-more-body">{desc}</div>' if is_rich else f'<p>{desc}</p>')
+                + f'{f"<div class=tags>{tags}</div>" if tags else ""}</details>') if body else \
                (f'<p class="app-desc">{desc}</p>' + (f'<div class="tags">{tags}</div>' if tags else ""))
         cards.append(f"""<li class="app">
   <div class="app-head"><span class="app-icon" aria-hidden="true">{icon}</span>

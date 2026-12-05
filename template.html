@@ -107,6 +107,13 @@ details p { margin: 6px 0 0; color: var(--muted); max-width: 44em; }
 .app-head { display: flex; gap: 14px; align-items: center; }
 .app-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; line-height: 1; background: var(--accent-soft); }
 .app-icon svg { width: 38px; height: 38px; display: block; }
+.app-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.app-icon:has(img) { overflow: hidden; }
+.app-more-body { margin-top: 8px; display: grid; gap: 8px; font-size: .86rem; line-height: 1.7; }
+.app-more-body p { margin: 0; color: var(--ink); }
+.app-more-body p:first-child { font-weight: 700; }
+.app-more-list { margin: 0; padding-left: 1.2em; list-style: disc; display: grid; gap: 4px; }
+.app-note { margin: 4px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--bg); color: var(--muted); font-size: .8rem; line-height: 1.6; }
 .app-title { min-width: 0; }
 .app h4 { margin: 0; font: 700 1.3rem/1.2 var(--display); }
 .app-sub { margin: 2px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.4; }

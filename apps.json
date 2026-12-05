@@ -31,11 +31,25 @@
     },
     {
       "short_name": "AI-ALT",
-      "icon": "icons/ai-alt.svg",
+      "icon": "icons/ai-alt.jpg",
       "name_ja": "AI のアシスタント・ランゲージ・ティーチャー",
       "name_en": "Your AI Assistant Language Teachers",
-      "description_ja": "英語の授業に AI の ALT（アシスタント・ランゲージ・ティーチャー）を呼べる Web アプリです。先生や学生が話しかけると、ALT が声で答え、スライドの内容に沿って説明したり質問したりします。重要表現や例文はボードに書き出し、必要に応じて図やイラストも示します。授業の流れや台本を事前に伝えておけるほか、学生のレベルに合わせて話す速さや語彙を調整します。PowerPoint はアニメーションや効果音つきでそのまま読み込め、変換はブラウザの中だけで行われます。ALT は4人（Emma・Oliver・Noah・Chloe）から選べます。利用には先生ご自身の OpenAI API キーが必要で、料金は OpenAI から直接請求されます（目安：ALT とつないでいる間 1分 約8〜10円）。API キーとレッスンはそのブラウザの中にだけ保存されます。Google Chrome でのご利用をおすすめします。",
-      "description_en": "A web app that brings an AI assistant language teacher (ALT) into your English class. When the teacher or students speak, the ALT answers by voice and explains or asks questions based on the slides. It writes key expressions and example sentences on the board and shows diagrams or pictures when they help. Teachers can give the ALT the lesson flow or a script in advance, and the ALT adjusts its speed and vocabulary to the learners' level. PowerPoint files can be used as they are, with click animations and sounds, and are converted inside the browser. Choose from four ALTs: Emma, Oliver, Noah and Chloe. The app requires the teacher's own OpenAI API key, and usage is billed directly by OpenAI (about 8–10 yen, or roughly 5–7 US cents, per minute while the ALT is connected). The API key and lessons are stored only in the user's browser. Google Chrome is recommended.",
+      "description_ja": [
+        "「今日、ALT がいてくれたらな」——そんな日の英語の授業に、AI-ALT を呼んでみませんか。",
+        "AI-ALT は、声で会話できる AI の ALT です。先生や生徒が話しかけると、その場で英語で答え、スライドに沿って説明したり、生徒に問いかけたりします。伝わりにくい表現は、ボードに例文を書いたり、イラストを描いたりして見せてくれます。",
+        "・いつもの PowerPoint をそのまま使えます（アニメーションや効果音も再現）",
+        "・授業の流れや台本を事前に伝えておけば、そのとおりに進めてくれます",
+        "・生徒のレベル（Pre-A1〜C1）に合わせて、話す速さや語彙を調整します",
+        "・ALT は Emma・Oliver・Noah・Chloe の4人から選べます"
+      ],
+      "description_en": [
+        "Wish you had an ALT in class today? Invite AI-ALT into your English lesson.",
+        "AI-ALT is an AI assistant language teacher you can talk to. When you or your students speak, it answers in English right away, explains along with your slides, and asks students questions. When an expression is hard to get across, it writes example sentences on the board and draws pictures.",
+        "・Use your own PowerPoint as is, with click animations and sounds",
+        "・Share the lesson flow or a script in advance, and it follows your plan",
+        "・Adjusts its speed and vocabulary to your learners' level (Pre-A1 to C1)",
+        "・Choose from four ALTs: Emma, Oliver, Noah and Chloe"
+      ],
       "year": 2026,
       "tags": [
         "AI",
@@ -50,15 +64,17 @@
       "catch_ja": "声で話せる AI の ALT が、スライドを使ってあなたの英語の授業に入ります。",
       "catch_en": "An AI assistant language teacher that joins your English class, talks with students by voice, and works with your slides.",
       "points_ja": [
-        "ALT と声でやり取り。学生のレベル（Pre-A1〜C1）に合わせて話す",
-        "PowerPoint をそのまま読み込み、アニメーションと音も再現",
-        "ALT がボードに例文・図・イラストを出して説明"
+        "授業中に困ったら、いつでも AI-ALT に質問できる",
+        "ボードに例文を書き、イラストも描いて説明してくれる",
+        "いつもの PowerPoint をそのまま取り込める"
       ],
       "points_en": [
-        "Talks with your class by voice, adjusted to learners' level (Pre-A1 to C1)",
-        "Use your PowerPoint as is, with click animations and sounds",
-        "Writes examples and draws diagrams and pictures on the board"
-      ]
+        "Stuck mid-lesson? Ask AI-ALT anytime",
+        "Explains on the board, with example sentences and drawings",
+        "Bring your own PowerPoint, as is"
+      ],
+      "note_ja": "ご利用には先生ご自身の OpenAI API キーが必要で、料金は OpenAI から直接請求されます（目安：ALT とつないでいる間 1分あたり約8〜10円）。API キーとレッスンはお使いのブラウザの中にだけ保存され、スライドの変換もブラウザの中で行われます。Google Chrome でのご利用をおすすめします。",
+      "note_en": "Requires the teacher's own OpenAI API key; usage is billed directly by OpenAI (about 8–10 yen, or roughly 5–7 US cents, per minute while the ALT is connected). The API key and lessons are stored only in your browser, and slides are converted inside the browser too. Google Chrome is recommended."
     }
   ]
 }
