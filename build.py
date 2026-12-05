@@ -344,8 +344,8 @@ def build(d, avatar_src):
         rm=RM_URL, orcid=ORCID, scholar=SCHOLAR, today=today,
         sections="\n".join([
             section("apps", "英語教育アプリ", "Apps for English Teachers", apps_html,
-                    '<p class="section-note">' + t("授業実践から生まれた教育用Webアプリを、英語教育に携わる方に向けて公開しています。",
-                                                    "Web apps for English teachers, built from my own classroom practice.") + "</p>"),
+                    '<p class="section-note">' + t("授業実践から生まれた教育用Webアプリを、英語教育に携わる方に向けて公開しています。どうぞご自由にお使いください。",
+                                                    "Web apps for English teachers, built from my own classroom practice. Feel free to use them in your classes.") + "</p>"),
             section("publications", "論文・寄稿", "Publications", f'<ol class="list">{"".join(papers)}</ol>'),
             section("presentations", "研究発表", "Presentations", f'<ol class="list">{"".join(pres)}</ol>'),
             section("textbooks", "教科書・指導書", "Textbooks", f'<ol class="list">{"".join(books)}</ol>'),
