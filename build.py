@@ -21,6 +21,7 @@ import urllib.request
 RM_ID = "shintaro-horikawa"
 ORCID = "0009-0009-5615-8353"
 SCHOLAR = "https://scholar.google.com/citations?user=Vjmpoe0AAAAJ"
+JGLOBAL = "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202601001444839569"
 RM_URL = f"https://researchmap.jp/{RM_ID}"
 # 公開URL。GitHub Actions では自動で https://<ユーザー名>.github.io/ が入る。
 # 独自ドメインを使う場合は、ここを書き換えるか環境変数 SITE_URL を設定する。
@@ -339,7 +340,7 @@ def build(d, avatar_src):
         t_about=t("研究紹介", "About"), t_pub=t("論文", "Papers"), t_pres=t("発表", "Talks"),
         t_books=t("教科書", "Textbooks"), t_out=t("社会貢献", "Outreach"),
         t_media=t("メディア", "Media"), t_career=t("経歴", "Career"), t_apps=t("アプリ", "Apps"),
-        rm=RM_URL, orcid=ORCID, scholar=SCHOLAR, today=today,
+        rm=RM_URL, orcid=ORCID, scholar=SCHOLAR, jglobal=JGLOBAL, today=today,
         sections="\n".join([
             section("apps", "英語教育アプリ", "Apps for English Teachers", apps_html,
                     '<p class="section-note">' + t("授業実践から生まれた教育用Webアプリを、英語教育に携わる方に向けて公開しています。",
@@ -382,7 +383,7 @@ def head_extras(m):
         "knowsAbout": m["interests"],
         "description": m["lead_ja"],
         "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": ORCID},
-        "sameAs": [RM_URL, f"https://orcid.org/{ORCID}", SCHOLAR],
+        "sameAs": [RM_URL, f"https://orcid.org/{ORCID}", SCHOLAR, JGLOBAL],
     }
     ld = json.dumps(person, ensure_ascii=False, indent=2).replace("</", "<\\/")
     a = e
