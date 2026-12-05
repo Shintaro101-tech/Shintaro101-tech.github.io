@@ -5,11 +5,28 @@
       "icon": "icons/mini-talk.svg",
       "name_ja": "Mini Talk｜日本語＆英語ミニトーク",
       "name_en": "Mini Talk: Japanese & English Mini Talk",
-      "description_ja": "ミニトーク（短いスピーキング活動）を、スロットで楽しく進めるWebアプリです。お題と発表者をランダムに決めてタイマーで時間を計れ、クラス名簿はExcelから一括登録できます（名簿は端末内だけに保存され、外部には送信されません）。",
-      "description_en": "A web app for short speaking activities in Japanese and English. It picks a topic and a speaker at random with a slot-machine animation and includes a countdown timer. Class rosters can be imported from Excel and are stored only on the user's device.",
+      "description_ja": [
+        "「帯活動を続けたいけど、毎回の準備や指名が大変」——そんな悩みを、Mini Talk が引き受けます。",
+        "Mini Talk は、英語教育でおなじみの Think-Pair-Share を、ボタンひとつで回せる Web アプリです。スロットでお題を出したら、少し考える時間をとり、タイマーで時間を区切ってペアで話します。最後にスロットで選ばれた生徒が、クラス全体にシェア。誰に当たるかわからないドキドキ感があるから、ペアでの会話にも自然と熱が入ります。",
+        "・Think：スロットでお題を出し、考える時間をとる",
+        "・Pair：タイマーで時間を区切って、ペアやグループで話す",
+        "・Share：最後に発表者をスロットで抽選し、クラス全体にシェア",
+        "・クラス名簿は Excel から一括登録。準備はすぐに終わります",
+        "・日本語でも英語でも使えます"
+      ],
+      "description_en": [
+        "Want a daily speaking routine, but short on time to prepare and pick speakers? Let Mini Talk handle it.",
+        "Mini Talk runs Think-Pair-Share, a staple of English teaching, at the press of a button. Spin for a topic and give students a moment to think, then set the timer and let them talk in pairs. Finally, spin again to pick one student to share with the whole class. Since anyone could be picked, pairs stay engaged in their conversation.",
+        "・Think: spin for a topic and give students time to think",
+        "・Pair: set the timer and let students talk in pairs or groups",
+        "・Share: spin to pick a speaker who shares with the class",
+        "・Import your class roster from Excel in one go",
+        "・Works for activities in Japanese or English"
+      ],
       "year": 2026,
       "tags": [
         "Speaking",
+        "Think-Pair-Share",
         "Small Talk",
         "Random Picker",
         "Timer"
@@ -27,7 +44,9 @@
         "Random topic and speaker",
         "Built-in countdown timer",
         "Excel roster import, stored only on your device"
-      ]
+      ],
+      "note_ja": "名簿はお使いの端末の中にだけ保存され、外部には送信されません。",
+      "note_en": "Rosters are stored only on your device and never sent anywhere."
     },
     {
       "short_name": "AI-ALT",
