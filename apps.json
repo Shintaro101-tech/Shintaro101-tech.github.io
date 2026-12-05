@@ -37,12 +37,12 @@
       "catch_en": "A communicative routine for every lesson.",
       "points_ja": [
         "Think-Pair-Share をボタンひとつで",
-        "タイマーで発表時間を計測",
+        "タイマーで発表時間を管理",
         "名簿はExcelから一括登録（端末内だけに保存）"
       ],
       "points_en": [
         "Run Think-Pair-Share at the press of a button",
-        "Built-in countdown timer",
+        "Manage talk time with a built-in timer",
         "Excel roster import, stored only on your device"
       ],
       "note_ja": "名簿はお使いの端末の中にだけ保存され、外部には送信されません。",
@@ -80,8 +80,8 @@
       "url": "https://shintaro101-tech.github.io/ai-alt/",
       "price_ja": "無料（API 料金は別）",
       "price_en": "Free app (API costs apply)",
-      "catch_ja": "ノンネイティブの英語教師の、心強い味方。",
-      "catch_en": "A powerful ally for non-native English teachers.",
+      "catch_ja": "ノンネイティブの先生に、いつでも頼れる ALT を。",
+      "catch_en": "An ALT that non-native English teachers can always count on.",
       "points_ja": [
         "授業中に困ったら、いつでも AI-ALT に質問できる",
         "ボードに例文を書き、イラストも描いて説明してくれる",
