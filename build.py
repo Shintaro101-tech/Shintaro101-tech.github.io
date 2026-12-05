@@ -298,7 +298,7 @@ def build(d, avatar_src):
         for x in g.get("education", []))
 
     creds = "".join(
-        f'<li><time>{ym(x.get("from_date"))}</time><div><b>{bi(x.get("other_title"))}</b>{f'<span>{bi(x.get("description"))}</span>' if x.get("description") else ""}</div></li>'
+        f'<li><time>{ym(x.get("from_date"))}</time><div><b>{bi(x.get("other_title"))}</b></div></li>'
         for x in sorted(g.get("others", []), key=lambda i: i.get("from_date", ""), reverse=True))
 
     counts = [
