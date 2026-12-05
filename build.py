@@ -332,6 +332,7 @@ def build(d, avatar_src):
     }
     return meta, render(TEMPLATE,
         name_ja=e(name_ja), name_en=e(name_en), kana=e(kana),
+        page_title=e(page_title({"name_ja": name_ja, "name_en": name_en})),
         title=e(name_en), avatar=av,
         aff=bi(aff.get("affiliation")), job=bi(aff.get("job")),
         deg=bi(deg.get("degree")), deg_inst=bi(deg.get("degree_institution")),
@@ -366,6 +367,11 @@ def render(tpl, **kw):
     return tpl
 
 
+def page_title(m):
+    """Title shown in search results and browser tabs."""
+    return f"{m['name_ja'].replace(' ', '')}公式ページ / {m['name_en']} Official Portfolio"
+
+
 def head_extras(m):
     """検索エンジン・SNS向けの情報（構造化データ、OGP、canonical）。"""
     desc = (f"{m['name_ja']}（{m['name_en']}）のホームページ。{m['aff_ja']} {m['job_ja']}。"
@@ -391,7 +397,7 @@ def head_extras(m):
     return f"""<meta name="description" content="{a(desc)}">
 <link rel="canonical" href="{a(SITE_URL)}">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="{a(m['name_ja'])} | {a(m['name_en'])}">
+<meta property="og:title" content="{a(page_title(m))}">
 <meta property="og:description" content="{a(desc)}">
 <meta property="og:url" content="{a(SITE_URL)}">
 <meta property="og:image" content="{a(photo)}">
